@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Solar business meet">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9f3ef"/><stop offset="1" stop-color="#ffffff"/></linearGradient><linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#356b83"/><stop offset="1" stop-color="#5c9c91"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#bg)"/>
+<circle cx="625" cy="130" r="62" fill="#f4c34f" opacity=".85"/>
+<path d="M0 430 Q180 350 360 430 T800 400 V600 H0Z" fill="#d5e8dc"/>
+<path d="M0 500 Q210 420 420 500 T800 470 V600 H0Z" fill="#b8d4c4"/>
+<g transform="translate(165 210)">
+ <path d="M0 170 L270 55 L530 170" fill="none" stroke="#356b83" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M45 166 L270 72 L485 166 L485 300 L45 300Z" fill="url(#panel)" stroke="#173653" stroke-width="9" />
+ <path d="M155 118 V300 M270 72 V300 M380 118 V300 M45 210 H485" stroke="#d9eff2" stroke-width="7" opacity=".9"/>
+ <path d="M125 320 H405" stroke="#173653" stroke-width="13" stroke-linecap="round"/>
+</g>
+<rect x="40" y="35" width="310" height="54" rx="27" fill="#ffffff" opacity=".86"/>
+<text x="195" y="70" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#356b83">Solar business meet</text>
+</svg>

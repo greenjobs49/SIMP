@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400..800&display=swap');
+.training, .training h1, .training h2, .training h3 { font-family: 'Rethink Sans', sans-serif; }
+.training { color: #111; text-align: center; }
+.training section { padding: 4rem max(5%, calc((100% - 70rem) / 2)); }
+.training h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 2rem; }
+.training .navy { background: radial-gradient(circle at 50% 40%, #243f86, #081933 75%); color: #fff; }
+.training .light { background: #f8f8f8; }
+.training .intro { background: linear-gradient(#081933 25%, #243f86); color: #fff; border-radius: 0 0 50% 50% / 0 0 18% 18%; padding-bottom: 7rem; }
+.training .intro h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0; }
+.training .intro h1 span { color: #19e6a2; }
+.training .row, .training .cols { display: grid; gap: 1.25rem; }
+.training .row { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.training .cols { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.training .pill { border: 1px solid #fff8; border-radius: .4rem; padding: .7rem; }
+.training .courses { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; }
+.training .courses a { flex: 0 0 min(17rem, 80%); scroll-snap-align: start; }
+.training .courses img { width: 100%; display: block; }
+.training .card { border: 1px solid #ffffff30; border-radius: .7rem; padding: 1.25rem; background: #081933; text-align: left; }
+.training .feature { background: #fff; color: #111; border: 2px solid #19e6a2; border-radius: .7rem; padding: 1.25rem; }
+.training .founder { max-width: 40rem; margin: auto; text-align: left; }
+.training .followers { text-align: center; font-size: 1.7rem; font-weight: 800; }
+.training .followers span { color: #3d63dd; display: block; text-decoration: underline #19e6a2; }
+.training .followers a { font-size: 1rem; margin: 0 .5rem; }
+.training .clips img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .7rem; }
+.training .experts { background: linear-gradient(#3d63dd, #081933); color: #fff; border-radius: .7rem; display: grid; place-content: center; padding: 1rem; }
+.training .video iframe { width: 100%; max-width: 56rem; aspect-ratio: 16 / 9; border: 0; border-radius: .7rem; }

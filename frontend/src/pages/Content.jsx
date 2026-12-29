@@ -4,6 +4,12 @@ import DOMPurify from 'dompurify';
 import { decode } from '../lib/wp.js';
 import useFetch from '../lib/useFetch.js';
 
+DOMPurify.addHook('uponSanitizeElement', (node, data) => {
+  if (data.tagName === 'iframe' &&
+      !/^https:\/\/www\.youtube(-nocookie)?\.com\/embed\//.test(node.getAttribute('src') || ''))
+    node.remove();
+});
+
 export default function Content() {
   // The last part of a WordPress URL is the slug
   const slug = useLocation().pathname.split('/').filter(Boolean).at(-1);

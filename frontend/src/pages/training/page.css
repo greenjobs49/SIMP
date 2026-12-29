@@ -1,0 +1,899 @@
+@import url('https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400..800;1,400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap');
+/* =========================================================
+   SHARED TRAINING PAGE STYLES
+   Existing styles for Solar Installation and other pages
+========================================================= */
+.page { text-align: center; line-height: 1.6; }
+.page > * { padding: 2.5rem max(5%, calc((100% - 70rem) / 2)); margin: 0; }
+.page .stack, .page .split { display: grid; gap: 1.25rem; align-content: start; min-width: 0; }
+.page .split { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); align-items: center; }
+.page > .stack, .page > .split { background-size: cover; background-position: center; }
+.page .stack .stack, .page .split .stack, .page .stack .split { padding: .5rem; border-radius: .7rem; }
+.page h1, .page h2, .page h3, .page h4, .page p { margin: 0 0 .5rem; line-height: 1.3; }
+.page img { max-width: 100%; height: auto; justify-self: center; }
+.page ul, .page ol { text-align: left; display: inline-block; margin: 0; }
+.page .cta { justify-self: center; background: #19e6a2; color: #081933; font-weight: 800; text-decoration: none; padding: .8rem 1.8rem; border-radius: .5rem; }
+.page .box { border: 1px solid #19e6a280; border-radius: .7rem; padding: 1.25rem; background: #fff; color: #111; margin: 0; }
+.page .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: min(20rem, 80%); gap: 1rem; overflow-x: auto; }
+.page .video, .page .map { width: 100%; max-width: 56rem; aspect-ratio: 16 / 9; border: 0; justify-self: center; }
+.page details { text-align: left; background: #fff; color: #111; border: 1px solid #ccd; border-radius: .5rem; padding: .8rem 1rem; }
+.page summary { cursor: pointer; font-weight: 700; }
+.page figure { margin: 0; }
+.page figure img { border-radius: 50%; width: 9rem; height: 9rem; object-fit: cover; }
+.page .strip { overflow-x: auto; white-space: nowrap; font-weight: 700; }
+.page .amount { font-size: 2rem; font-weight: 800; }
+
+/* Restore the subtle square-grid texture on light training sections. */
+.training.page {
+  background-color: #fff;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, .035) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+.training.page > .stack[style*="backgroundColor: rgb(0, 90, 148)"],
+.training.page > .stack[style*="backgroundColor: rgb(0, 55, 117)"] { color: #fff; }
+
+/* Hero headline slideshow (used by pages that include rotating hero phrases). */
+.hero-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .12em;
+  color: #fff;
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  font-weight: 750;
+  line-height: 1.12 !important;
+  text-align: center;
+}
+.hero-heading-prefix { display: block; }
+.hero-rotating {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 1.2em;
+  overflow: hidden;
+  color: #19e6a2;
+}
+.hero-rotating span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: solarPhrase 9s infinite;
+}
+.hero-rotating span:nth-child(2) { animation-delay: 3s; }
+.hero-rotating span:nth-child(3) { animation-delay: 6s; }
+@keyframes solarPhrase {
+  0%, 5% { opacity: 0; transform: translateY(16px); }
+  10%, 30% { opacity: 1; transform: translateY(0); }
+  36%, 100% { opacity: 0; transform: translateY(-16px); }
+}
+
+/* Curriculum: original vertical selector + content panel. */
+.curriculum-subheading { margin: 2.5rem 0 1.5rem !important; text-align: center; }
+.curriculum-tabs {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 1100px;
+  min-height: 300px;
+  margin: 0 auto 2.5rem;
+  text-align: left;
+}
+.curriculum-nav { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.curriculum-nav button {
+  width: 100%;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 4px;
+  padding: 1rem 1.1rem;
+  background: transparent;
+  color: #8be7b5;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.curriculum-nav button:hover,
+.curriculum-nav button.active {
+  background: rgba(25, 230, 162, .12);
+  border-left-color: #19e6a2;
+  color: #19e6a2;
+}
+.curriculum-nav button:focus-visible,
+.instructor-arrow:focus-visible { outline: 3px solid #19e6a2; outline-offset: 3px; }
+.curriculum-content {
+  min-width: 0;
+  padding: 1.8rem 2rem;
+  border: 1px solid #19e6a2;
+  color: #fff;
+}
+.curriculum-content ul { display: block; margin: 0; padding-left: 1.35rem; }
+.curriculum-content li { margin: 0 0 .65rem; line-height: 1.5; }
+.curriculum-content li::marker { color: #19e6a2; }
+.practical-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: 1.5rem;
+  align-items: start;
+  width: 100%;
+}
+.practical-tabs { grid-template-columns: minmax(105px, 140px) minmax(0, 1fr); }
+.practical-layout .gallery { grid-auto-columns: min(18rem, 85%); }
+.practical-layout .gallery img { width: 100%; height: 230px; object-fit: cover; border-radius: 8px; }
+
+/* Instructor carousel used by the existing training pages. */
+.instructors-section { padding: 4rem 5%; text-align: center; background: transparent; }
+.instructors-section h2 { margin: 0 0 2.5rem !important; color: #111; font-size: clamp(2rem, 3vw, 2.8rem); }
+.instructor-carousel { display: flex; align-items: center; gap: 1rem; max-width: 1250px; margin: auto; }
+.instructor-track {
+  display: flex;
+  flex: 1;
+  gap: 25px;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 15px 5px 25px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.instructor-track::-webkit-scrollbar { display: none; }
+.instructor-card {
+  flex: 0 0 calc((100% - 50px) / 3);
+  min-width: 240px;
+  padding: 2rem 1rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .92);
+  text-align: center;
+  scroll-snap-align: center;
+}
+.instructor-image { width: 200px; height: 200px; margin: 0 auto; }
+.instructor-image img, .instructor-placeholder { display: grid; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.instructor-placeholder { place-items: center; background: #d5f9f4; color: #075b65; font-size: 2.5rem; font-weight: 700; }
+.instructor-quote { color: #444; font-size: 4rem; font-weight: 800; line-height: 1.2; }
+.instructor-card h3 { margin: .7rem 0 1rem !important; color: #333; font-size: 1.3rem; }
+.instructor-card strong { color: #222; font-size: .95rem; }
+.instructor-card p { margin-top: .4rem !important; color: #666; }
+.instructor-arrow {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+  font-size: 1.5rem;
+  transition: background .2s ease, border-color .2s ease;
+}
+.instructor-arrow:hover { background: #19e6a2; border-color: #19e6a2; }
+
+@media (max-width: 800px) {
+  .page .split { grid-template-columns: 1fr; }
+  .curriculum-tabs, .practical-tabs { grid-template-columns: 1fr; min-height: 0; }
+  .curriculum-nav { flex-direction: row; overflow-x: auto; padding-bottom: .35rem; }
+  .curriculum-nav button { flex: 0 0 auto; width: auto; white-space: nowrap; }
+  .curriculum-content { padding: 1.25rem; }
+  .practical-layout { grid-template-columns: 1fr; }
+  .instructor-card { flex-basis: 85%; }
+  .instructor-image { width: 160px; height: 160px; }
+  .hero-rotating { min-height: 1.25em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rotating span { animation: none; }
+  .hero-rotating span:first-child { opacity: 1; transform: none; }
+  .instructor-track { scroll-behavior: auto; }
+}
+/* MW Solar Training page: layout and visual corrections */
+.training.page {
+  --mw-coral: #d46e5f;
+  --mw-coral-dark: #c85f51;
+  --mw-pink: #ffe7e3;
+  --mw-ink: #111827;
+  --mw-grid: rgba(0, 0, 0, .045);
+  color: var(--mw-ink);
+  background-color: #fff;
+  background-image: linear-gradient(var(--mw-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mw-grid) 1px, transparent 1px);
+  background-size: 38px 38px;
+}
+.training.page > * { box-sizing: border-box; }
+.training.page .mw-hero {
+  width: min(100% - 36px, 1050px);
+  margin: 28px auto 0;
+  padding: 24px 26px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  overflow: hidden;
+  border: 1px solid #333;
+  border-radius: 16px;
+  background-color: #fff;
+  background-size: cover;
+  background-position: center top;
+  text-align: center;
+}
+.training.page .mw-hero-title {
+  margin: 0 !important;
+  color: #090909;
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  line-height: 1.15 !important;
+  font-weight: 750;
+}
+.training.page .mw-hero-copy { max-width: 900px; font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 600; }
+.training.page .mw-hero-features { width: min(100%, 660px); gap: 12px; }
+.training.page .mw-hero-features .box {
+  padding: 12px 16px; border-color: rgba(212, 110, 95, .35); border-radius: 10px;
+  background: rgba(255,255,255,.78); box-shadow: none;
+}
+.training.page .mw-hero-features h3 { margin: 0 !important; font-size: 1.05rem; }
+.training.page .mw-hero-image {
+  display: block; width: min(100%, 620px); height: 220px; object-fit: contain;
+  margin: 4px auto 0; position: relative; z-index: 1;
+}
+.training.page .mw-hero-stats {
+  width: calc(100% + 52px); margin: 0 -26px -30px; padding: 28px 26px 24px;
+  background: var(--mw-coral); gap: 10px;
+}
+.training.page .mw-hero-stats .box {
+  display: flex; flex-direction: column; justify-content: center; min-height: 72px;
+  padding: 10px 12px; border: 1px solid rgba(255,255,255,.9); border-radius: 9px;
+  background: transparent; color: #fff; box-shadow: none;
+}
+.training.page .mw-hero-stats h3 { margin: 0 0 3px !important; color: #fff; font-size: .95rem; }
+.training.page .mw-hero-stats p { margin: 0 !important; color: #fff; font-size: 1rem; font-weight: 650; }
+.training.page .mw-hero-cta {
+  position: relative; z-index: 2; min-width: min(360px, 100%); margin-top: 12px;
+  padding: 14px 22px; border-radius: 10px; background: #fff !important;
+  color: #075b83 !important; font-weight: 750; text-align: center;
+}
+
+/* Reusable continuously moving announcement bars between the hero/about and instructors/why sections. */
+.training.page .mw-marquee {
+  width: 100%; margin: 0; padding: 20px 0; overflow: hidden;
+  background: var(--mw-coral); color: #111; white-space: nowrap;
+}
+.training.page .mw-marquee-track {
+  display: flex; width: max-content; align-items: center;
+  animation: mw-marquee-scroll 28s linear infinite;
+  will-change: transform;
+}
+.training.page .mw-marquee-track span {
+  flex: 0 0 auto; padding-right: 3rem; font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.5; font-weight: 750;
+}
+.training.page .mw-marquee-track-reverse { animation-direction: reverse; animation-duration: 32s; }
+.training.page .mw-marquee:hover .mw-marquee-track { animation-play-state: paused; }
+@keyframes mw-marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.training.page .mw-section-title {
+  margin: 0 !important; padding: 48px 20px 28px; color: #090909;
+  text-align: center; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.2 !important;
+  font-weight: 750;
+}
+.training.page .mw-about {
+  width: min(100% - 40px, 1250px); margin: 0 auto; padding: 18px 0 58px;
+  align-items: center; gap: 28px;
+}
+.training.page .mw-about > .stack { min-width: 0; gap: 18px; }
+.training.page .mw-about-primary { padding: 22px; border-radius: 18px; background: var(--mw-pink) !important; }
+.training.page .mw-about .box {
+  padding: 24px; border-color: rgba(212,110,95,.35); border-radius: 14px;
+  background: #fff; text-align: center; box-shadow: none;
+}
+.training.page .mw-about p { color: #222; }
+.training.page .mw-about .split { gap: 12px; }
+.training.page .mw-about .split > div { padding: 16px; border-radius: 12px; background: #fff; text-align: center; }
+.training.page .mw-about .split > .stack { background: var(--mw-pink) !important; }
+.training.page .mw-about h2 { font-size: clamp(1.5rem, 2.4vw, 2.2rem); text-align: center; }
+.training.page .mw-about .cta { background: var(--mw-coral) !important; color: #fff !important; }
+
+.training.page .mw-curriculum { width: min(100% - 40px, 1250px); margin: 0 auto; padding-top: 32px; }
+.training.page .mw-curriculum > h2,
+.training.page .mw-instructors > h2 { text-align: center; color: #090909; font-size: clamp(2rem, 3vw, 2.6rem); }
+.training.page .mw-curriculum > .stack { gap: 14px; }
+.training.page .mw-curriculum details,
+.training.page .mw-faq details {
+  padding: 16px 20px; border: 1px solid #d5d5d5; border-radius: 11px;
+  background: rgba(255,255,255,.94); color: #222; box-shadow: 0 2px 8px rgba(0,0,0,.035);
+}
+.training.page .mw-curriculum details[open] { border-color: var(--mw-coral); }
+.training.page .mw-curriculum summary,
+.training.page .mw-faq summary { color: #171717; font-size: 1.05rem; font-weight: 750; }
+.training.page .mw-curriculum details[open] summary,
+.training.page .mw-faq details[open] summary { color: var(--mw-coral-dark); margin-bottom: 14px; }
+.training.page .mw-curriculum details ul { display: block; margin: 8px 0 16px; padding-left: 1.4rem; }
+.training.page .mw-curriculum details li { margin: 0 0 7px; }
+.training.page .mw-curriculum > .cta { align-self: center; background: var(--mw-coral) !important; color: #fff !important; }
+
+.training.page .mw-instructors { width: min(100% - 40px, 1300px); margin: 0 auto; padding-top: 38px; }
+.training.page .mw-instructor-grid {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px;
+  align-items: stretch; margin: 0 0 18px;
+}
+.training.page .mw-instructor-grid figure {
+  min-width: 0; padding: 20px 14px; border: 1px solid var(--mw-coral);
+  border-radius: 11px; background: rgba(255,255,255,.96);
+  box-shadow: 0 3px 12px rgba(0,0,0,.10); text-align: center;
+}
+.training.page .mw-instructor-grid figure img {
+  width: 142px; height: 142px; max-width: 100%; margin: 0 auto 14px;
+  border-radius: 50%; object-fit: cover;
+}
+.training.page .mw-instructor-grid figcaption { color: #555; font-size: .95rem; }
+.training.page .mw-instructor-grid figcaption strong { display: inline-block; margin-bottom: 5px; color: #111; font-size: 1rem; }
+.training.page .mw-instructors > .cta { align-self: center; background: var(--mw-coral) !important; color: #fff !important; }
+
+.training.page .mw-why-title { padding-top: 44px; }
+.training.page .mw-why { width: min(100% - 40px, 1250px); margin: 0 auto; padding: 20px 0 55px; gap: 24px; align-items: center; }
+.training.page .mw-why > .stack { min-width: 0; gap: 16px; }
+.training.page .mw-why .video { width: 100%; max-width: none; border-radius: 12px; }
+.training.page .mw-why .stack[style*="backgroundColor"] { padding: 20px; border-radius: 14px; }
+.training.page .mw-why .cta { background: var(--mw-coral) !important; color: #fff !important; }
+.training.page .mw-faq { width: min(100% - 40px, 1250px); margin: 0 auto; padding: 40px 0 70px; gap: 32px; align-items: start; }
+.training.page .mw-faq > h2 { position: sticky; top: 30px; margin: 0 !important; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.15 !important; }
+.training.page .mw-faq > .stack { gap: 12px; }
+
+@media (max-width: 900px) {
+  .training.page .mw-instructor-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .training.page .mw-hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .training.page .mw-hero { width: calc(100% - 24px); margin-top: 12px; padding: 22px 14px 20px; }
+  .training.page .mw-hero-image { height: 160px; }
+  .training.page .mw-hero-stats { width: calc(100% + 28px); margin: 0 -14px -20px; padding: 18px 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .training.page .mw-hero-features { grid-template-columns: 1fr; }
+  .training.page .mw-marquee { padding: 14px 0; }
+  .training.page .mw-section-title { padding: 34px 16px 20px; }
+  .training.page .mw-about,
+  .training.page .mw-why,
+  .training.page .mw-faq,
+  .training.page .mw-curriculum,
+  .training.page .mw-instructors { width: calc(100% - 28px); }
+  .training.page .mw-about,
+  .training.page .mw-why,
+  .training.page .mw-faq { grid-template-columns: 1fr; }
+  .training.page .mw-about .split { grid-template-columns: 1fr; }
+  .training.page .mw-instructor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .training.page .mw-instructor-grid figure { padding: 14px 8px; }
+  .training.page .mw-instructor-grid figure img { width: 105px; height: 105px; }
+  .training.page .mw-faq > h2 { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .training.page .mw-marquee-track { animation: none; }
+}
+
+/* =========================================================
+   BESS TRAINING PAGE
+========================================================= */
+
+/* Everything is scoped to .bess, so shared .training / .page styles don't apply */
+.bess {
+  --green: #00f7b2;
+  --mint: #c4ffe8;
+  --mint-2: #b0ffe0;
+  font-family: 'Rethink Sans', sans-serif;
+  color: #000;
+  text-align: center;
+  line-height: 1.5;
+  background-color: #f9f9f9;
+  background-image:
+    linear-gradient(rgba(0,0,0,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+  overflow: hidden;
+}
+.bess *, .bess *::before, .bess *::after { box-sizing: border-box; }
+.bess h1, .bess h2, .bess h3, .bess p, .bess ul, .bess figure { margin: 0; padding: 0; font-family: inherit; }
+.bess h1, .bess h2, .bess h3 { color: #000; line-height: 1.2; font-weight: 600; }
+.bess img { display: block; max-width: 100%; height: auto; }
+.bess-icon { width: 30px; height: 30px; flex-shrink: 0; }
+.bess-title { font-size: clamp(1.9rem, 3vw, 3.25rem); }
+
+/* Button */
+.bess-btn {
+  display: inline-block; align-self: center; min-width: min(270px, 100%);
+  padding: 19px 32px; border-radius: 10px; background: #000; color: #fff;
+  font-size: 1.3rem; font-weight: 600; line-height: 1.4; text-decoration: none;
+}
+.bess-btn:hover { color: #fff; box-shadow: 0 4px 16px rgba(0,0,0,.35); }
+.bess-btn-light, .bess-btn-light:hover { background: #fff; color: #000; }
+.bess-btn:focus-visible { outline: 3px solid #289dcc; outline-offset: 3px; }
+
+/* Hero */
+.bess-hero {
+  width: min(100% - 32px, 1180px); margin: 18px auto 48px; padding-top: 30px;
+  display: flex; flex-direction: column; align-items: center; overflow: hidden;
+  border: 1px solid #333; border-radius: 16px;
+  background: #fff center top / cover no-repeat;
+}
+.bess-hero h1 { padding: 0 16px; font-size: clamp(2rem, 3.6vw, 3.35rem); }
+.bess-lead { padding: 14px 16px 0 !important; font-size: clamp(1rem, 1.4vw, 1.4rem); font-weight: 500; }
+.bess-features { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 80px; padding: 24px 16px 0; font-size: 1.1rem; font-weight: 500; }
+.bess-features span { display: flex; align-items: center; gap: 18px; }
+.bess-features .bess-icon { color: var(--green); width: 34px; height: 34px; }
+.bess .bess-hero-img { position: relative; z-index: 1; width: min(440px, 90%); margin-top: 24px; }
+.bess-hero-base {
+  position: relative; align-self: stretch; display: flex; flex-direction: column; align-items: center;
+  margin-top: -190px; padding: 228px 28px 32px;
+  background: linear-gradient(transparent 59px, var(--green) 59px);
+}
+.bess-curve { position: absolute; top: 0; left: 0; width: 100%; height: 60px; fill: var(--green); }
+.bess-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; width: 100%; margin-bottom: 50px; }
+.bess-stat { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 82px; padding: 10px; border: 1px solid #000; border-radius: 10px; text-align: left; }
+.bess-stat span, .bess-stat strong { display: block; }
+.bess-stat span { font-size: 1rem; }
+.bess-stat strong { font-size: 1.15rem; font-weight: 500; }
+
+/* Curriculum */
+.bess-curriculum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; width: min(100% - 32px, 1380px); margin: 64px auto 110px; }
+.bess-col { display: flex; flex-direction: column; justify-content: center; gap: 40px; min-width: 0; }
+.bess-col-mint { background: var(--mint); border-radius: 28px; padding: 36px 26px; }
+.bess-day { border-radius: 28px; padding: 36px 22px; min-width: 0; }
+.bess-col-mint > .bess-day { padding: 0 20px; }
+.bess-mint { background: var(--mint-2); padding: 48px 34px; }
+.bess-outline { border: 1px solid #333; padding: 28px 14px; }
+.bess-white { background: #fff; }
+.bess-day h3 { font-size: 1.35rem; margin-bottom: 22px; }
+.bess .bess-day ul { list-style: disc; padding-left: 22px; text-align: left; font-size: 1.1rem; }
+.bess-day li { margin: 0; line-height: 1.6; }
+.bess-cloud { display: block; width: 140px; height: 140px; margin: 0 auto 36px; stroke-width: 1.2; }
+.bess-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+
+/* Wavy banner */
+.bess-wave { position: relative; margin: 34px 0; padding: 90px 16px; background: var(--green); }
+.bess-wave::before, .bess-wave::after {
+  content: ''; position: absolute; left: 0; width: 100%; height: 34px;
+  background-repeat: repeat-x; background-size: 120px 34px;
+}
+.bess-wave::before {
+  bottom: calc(100% - 1px);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34'%3E%3Cpath fill='%2300f7b2' d='M0 22C10 30 30 38 42 24C48 8 58 0 70 0C90 0 105 14 120 22V34H0Z'/%3E%3C/svg%3E");
+}
+.bess-wave::after {
+  top: calc(100% - 1px);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34'%3E%3Cpath fill='%2300f7b2' d='M0 22C10 30 30 38 42 24C48 8 58 0 70 0C90 0 105 14 120 22V0H0Z'/%3E%3C/svg%3E");
+}
+.bess-wave p { max-width: 760px; margin: auto; font-size: clamp(1.8rem, 3vw, 3.25rem); font-weight: 500; }
+
+/* Instructors */
+.bess-instructors { display: flex; flex-direction: column; gap: 34px; width: min(100% - 32px, 1250px); margin: 80px auto; }
+.bess-people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 23px; }
+.bess-people figure { display: flex; flex-direction: column; }
+.bess-people img { width: 100%; aspect-ratio: 1; object-fit: contain; object-position: bottom; }
+.bess-people figcaption { flex: 1; padding: 22px 32px 30px; background: var(--green); border-radius: 0 0 28px 28px; font-size: 1.2rem; }
+
+/* Why join */
+.bess-why { background: var(--green); padding: 44px 16px 68px; }
+.bess-why-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; align-items: center; max-width: 1260px; margin: 56px auto 0; }
+.bess-why-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.bess .bess-shield { width: 200px; margin: 0 auto 26px; }
+.bess-why-col .bess-pair { gap: 12px; }
+.bess-reason { padding: 36px 14px 42px; border-radius: 16px; background: #fff; }
+.bess-reason h3 { font-size: 1.2rem; margin-bottom: 18px; }
+.bess-reason p { font-size: 1.15rem; color: #303030; }
+.bess-cert { background: var(--mint); border-radius: 20px 20px 0 0; }
+.bess-cta-strip { padding: 17px; background: #000; border-radius: 0 0 28px 28px; }
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .bess-curriculum, .bess-why-grid { grid-template-columns: 1fr; }
+  .bess-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bess-people { grid-template-columns: 1fr; max-width: 420px; margin: auto; }
+}
+/* Mobile */
+@media (max-width: 600px) {
+  .bess-pair { grid-template-columns: 1fr; }
+  .bess-features { gap: 14px 32px; }
+  .bess-hero-base { margin-top: -110px; padding: 140px 12px 24px; }
+  .bess-stats { gap: 8px; margin-bottom: 28px; }
+  .bess-stat { flex-direction: column; gap: 6px; text-align: center; }
+  .bess-col-mint { padding: 28px 12px; }
+  .bess-mint { padding: 32px 18px; }
+  .bess-wave { padding: 56px 16px; }
+  .bess-curriculum { margin-bottom: 70px; }
+}
+
+/* =========================================================
+   PRACTICAL SOLAR TRAINING PAGE
+   Uses the .bess layout classes above, recoloured under .pst
+========================================================= */
+.pst { --green: #010091; --mint: #bfe9ff; --mint-2: #bfe9ff; }
+.pst .bess-btn { background: #010091; color: #fff; }
+.pst .bess-btn-light { background: #fff; color: #005a94; }
+.pst .bess-features { font-size: 1.35rem; padding-bottom: 24px; }
+.pst .bess-stat { border-color: #fff; color: #fff; }
+
+/* Slider */
+.pst-slider { position: relative; width: 100%; min-width: 0; }
+.pst-window { overflow: hidden; }
+.pst-track { display: flex; transition: transform .5s ease; }
+.pst-slide { flex: 0 0 calc(100% / var(--per)); min-width: 0; padding: 0 10px; display: flex; align-items: center; justify-content: center; }
+.pst-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; border: 0; background: none; color: #999; font-size: 3rem; line-height: 1; padding: 0 14px; cursor: pointer; }
+.pst-dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; margin-top: 12px; }
+.pst-dots button { width: 18px; height: 18px; border: 0; padding: 0; cursor: pointer; background: radial-gradient(circle, #bbb 3.5px, transparent 4px); }
+.pst-dots button[aria-current="true"] { background: radial-gradient(circle, #000 3.5px, transparent 4px); }
+.pst-slider button:focus-visible { outline: 3px solid #289dcc; }
+
+.pst-hero-slider { z-index: 1; }
+.pst .pst-hero-slider img { width: min(730px, 100%); aspect-ratio: 16 / 9; object-fit: cover; border-radius: 32px; }
+
+/* Curriculum */
+.pst-icon { display: block; width: 130px; height: 130px; margin: 0 auto 36px; color: #6ec1e4; }
+.pst-icon-small { width: 72px; height: 72px; }
+.pst .bess-day p { font-size: 1.15rem; }
+
+/* Location band */
+.pst .bess-wave::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34'%3E%3Cpath fill='%23010091' d='M0 22C10 30 30 38 42 24C48 8 58 0 70 0C90 0 105 14 120 22V34H0Z'/%3E%3C/svg%3E"); }
+.pst .bess-wave::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34'%3E%3Cpath fill='%23010091' d='M0 22C10 30 30 38 42 24C48 8 58 0 70 0C90 0 105 14 120 22V0H0Z'/%3E%3C/svg%3E"); }
+.pst .pst-location { color: #fff; }
+.pst .pst-location h2 { color: #fff; font-size: clamp(2rem, 3.4vw, 3.4rem); font-weight: 500; margin-bottom: 56px; }
+.pst-place, .pst-photos { display: grid; max-width: 1250px; margin: 0 auto; gap: 23px; align-items: center; }
+.pst-place { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 78px; }
+.pst .pst-location .pst-address { font-size: 1.45rem; font-weight: 400; text-align: left; }
+.pst-place iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.pst-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pst .pst-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; box-shadow: 0 0 14px rgba(255,255,255,.45); }
+
+/* Manufacturers and highlights */
+.pst-showcase { display: flex; flex-direction: column; gap: 28px; width: min(100% - 32px, 1460px); margin: 80px auto; }
+.pst .pst-intro { max-width: 1340px; margin: 0 auto; font-size: 1.2rem; }
+.pst-logos { background: #fff; padding: 36px 50px 10px; }
+.pst-logos .pst-slide { height: 170px; }
+.pst .pst-logos img { max-width: 100%; max-height: 170px; object-fit: contain; }
+.pst-highlights { max-width: 1420px; margin: 0 auto; }
+.pst .pst-highlights img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 24px; }
+.pst .pst-showcase .pst-second-title { margin-top: 70px; }
+
+@media (max-width: 1000px) {
+  .pst-place, .pst-photos { grid-template-columns: 1fr; }
+  .pst .pst-location .pst-address { text-align: center; }
+}
+@media (max-width: 600px) {
+  .pst .pst-hero-slider img { border-radius: 18px; }
+  .pst-logos { padding: 20px 36px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .pst-track { transition: none; } }
+/* =========================================================
+   SOLAR INSTALLATION TRAINING: match original + cube slider
+========================================================= */
+.training.page:has(.practical-layout) {
+  /* Hero */
+  .hero-heading { flex-flow: row wrap; justify-content: center; column-gap: .3em; }
+  .hero-rotating { display: inline-grid; width: auto; text-align: left; }
+  > :first-child {
+    .video { border-radius: 28px; }
+    .split:nth-child(3) > div { border: 1px solid #fff; border-radius: 6px; padding: 1.2rem .5rem; align-self: stretch; }
+    .split:nth-child(3) p { margin: 0; }
+    .cta { font-size: 1.15rem; padding: 1rem 2.5rem; }
+  }
+
+  /* About */
+  > :nth-child(2) {
+    h2 { font-size: clamp(1.9rem, 3vw, 2.9rem); }
+    .split > div:first-child { text-align: left; }
+    > div:last-child p { font-size: clamp(1.5rem, 2.6vw, 2.5rem); font-weight: 700; max-width: 55rem; margin: 1rem auto; }
+
+    /* one photo at a time, cross-fading */
+    .gallery { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); overflow: hidden; border: 2px solid #19e6a2; border-radius: 12px; }
+    .gallery img { grid-area: 1 / 1; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; opacity: 0; animation: photoFade 44s calc(var(--i) * 4s - 1s) infinite; }
+  }
+
+  /* Practical training */
+  .curriculum-subheading, .instructors-section h2, > h2:nth-child(5) { text-transform: uppercase; }
+  .curriculum-subheading { font-weight: 500; }
+  > :nth-child(3) { padding-inline: 5%; }
+  .practical-layout { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+  .practical-tabs { gap: 0; margin-bottom: 0; }
+  .practical-tabs .curriculum-content { border-color: #6ec1e4; }
+  .curriculum-content li::marker { content: "◆  "; color: #4f8ff7; font-size: .8em; }
+
+  /* Rotating cube */
+  .practical-layout .gallery {
+    position: relative; display: grid; grid-auto-flow: row; grid-auto-columns: auto;
+    grid-template-columns: minmax(0, 1fr); overflow: visible;
+    container-type: inline-size; perspective: 1200px; margin-bottom: 2rem;
+  }
+  .practical-layout .gallery::after {
+    content: ""; position: absolute; left: 5%; right: 5%; top: 100%; height: 30px;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, .55), transparent);
+  }
+  .practical-layout .gallery img {
+    grid-area: 1 / 1; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0;
+    opacity: 0; backface-visibility: hidden;
+    animation: cubeTurn 32s calc(var(--i) * 4s - 1s) infinite;
+  }
+  .practical-layout .gallery:hover img { animation-play-state: paused; }
+
+  .gallery img:nth-child(1) { --i: 0; }
+  .gallery img:nth-child(2) { --i: 1; }
+  .gallery img:nth-child(3) { --i: 2; }
+  .gallery img:nth-child(4) { --i: 3; }
+  .gallery img:nth-child(5) { --i: 4; }
+  .gallery img:nth-child(6) { --i: 5; }
+  .gallery img:nth-child(7) { --i: 6; }
+  .gallery img:nth-child(8) { --i: 7; }
+  .gallery img:nth-child(9) { --i: 8; }
+  .gallery img:nth-child(10) { --i: 9; }
+  .gallery img:nth-child(11) { --i: 10; }
+
+  /* Instructors */
+  .instructor-card { position: relative; background: #f6f6f6; border-radius: 0; }
+  .instructor-image { width: min(100%, 310px); height: auto; aspect-ratio: 1; }
+  .instructor-quote { position: absolute; top: 1.8rem; right: 1.8rem; }
+  .instructor-arrow { padding: 0; border: 0; background: none; font-size: 2rem; line-height: 1; }
+
+  /* Who is this training for */
+  > .split:nth-child(6) {
+    align-items: start; gap: 1rem;
+    .split { align-items: stretch; gap: 1rem; }
+    .stack > div p { margin: 0; }
+    .stack > div:first-child:not(.stack, .split) { font-weight: 700; }
+    > .stack:first-child { padding: 1rem; }
+    > .stack:first-child > .stack,
+    > .stack:last-child > .split > .stack { border: 1px solid #444; border-radius: 14px; padding: 2rem 1rem; }
+    > .stack:first-child > .split > .stack { background: #fff; padding: 2rem 1rem; }
+    > .stack:last-child > .stack { padding: 2rem 1rem; }
+  }
+
+  /* Moving text strips */
+  > :nth-child(7) {
+    display: block; padding: 1.5rem 0; overflow: hidden;
+    .stack { display: block; padding: 0; min-width: 0; }
+    .strip { width: max-content; overflow: visible; margin: 0; padding: .4rem 0; font-size: 1.6rem; animation: stripMove 60s linear infinite; }
+    .strip:last-child { -webkit-text-stroke: 1px #fff; animation-direction: reverse; }
+  }
+
+  /* Location */
+  > :nth-child(9) {
+    .stack > div > p { font-size: clamp(2rem, 3.4vw, 3.3rem); font-weight: 600; margin-bottom: 1rem; }
+    .split > div p { font-size: 1.45rem; font-weight: 400; text-align: left; margin: 0; }
+    .split[style*="--n: 3"] { gap: 1.5rem; margin-top: 2rem; }
+    .split img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; box-shadow: 0 0 14px rgba(255, 255, 255, .45); }
+  }
+
+  @media (max-width: 800px) {
+    .practical-layout { grid-template-columns: minmax(0, 1fr); }
+    .practical-layout .gallery { width: 90%; justify-self: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery img, .strip { animation: none !important; }
+    .gallery img:first-child { opacity: 1 !important; }
+    .strip { white-space: normal; width: auto !important; }
+  }
+}
+
+@keyframes photoFade {
+  0% { opacity: 0; }
+  2%, 9.09% { opacity: 1; }
+  11.09%, 100% { opacity: 0; }
+}
+
+/* 8 photos x 4s: turn in, hold, turn out, hide */
+@keyframes cubeTurn {
+  0% { opacity: 1; transform: translateZ(-50cqw) rotateY(90deg) translateZ(50cqw); animation-timing-function: ease-in-out; }
+  2.5%, 12.5% { opacity: 1; transform: translateZ(-50cqw) rotateY(0deg) translateZ(50cqw); animation-timing-function: ease-in-out; }
+  15% { opacity: 1; transform: translateZ(-50cqw) rotateY(-90deg) translateZ(50cqw); }
+  15.01%, 100% { opacity: 0; transform: translateZ(-50cqw) rotateY(-90deg) translateZ(50cqw); }
+}
+
+@keyframes stripMove {
+  to { transform: translateX(-50%); }
+}
+
+/* Sliders, cube, video cover */
+.training.page:has(.practical-layout) {
+  .slide-photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; }
+  .pst-slide > article { width: 100%; }
+  .instructor-card { min-width: 0; }
+  .with-arrows { padding: 0 3.5rem; max-width: 1400px; margin: auto; }
+  .pst-arrow.prev { left: 0; }
+  .pst-arrow.next { right: 0; }
+  .student { width: 100%; }
+  .student img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .cube { position: relative; width: 100%; aspect-ratio: 4 / 3; container-type: inline-size; perspective: 1200px; margin-bottom: 2rem; }
+  .cube-ring { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s ease-in-out; }
+  .cube-ring img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; backface-visibility: hidden; }
+  .cube .pst-arrow { color: #fff; }
+  .cube .prev { left: 0; }
+  .cube .next { right: 0; }
+  .video.cover { padding: 0; cursor: pointer; background: center / cover; }
+  .video.cover span { display: inline-grid; place-items: center; width: 5rem; height: 5rem; border: 3px solid #fff; border-radius: 50%; color: #fff; font-size: 2rem; background: rgba(0, 0, 0, .3); }
+  .cta small { display: block; font-weight: 500; text-transform: uppercase; }
+  .strip span { display: inline-block; }
+  .strip b { padding: 0 2.5rem; font-weight: 400; }
+}
+
+/* =========================================================
+   SOLAR INSTALLATION TRAINING: INSTRUCTOR CARDS + COURSE FEES
+   Scoped to the page containing .practical-layout
+========================================================= */
+.training.page:has(.practical-layout) {
+  .pst-slide > .instructor-card {
+    flex: 1 1 100%;
+    width: 100%;
+    align-self: stretch;
+    padding: 3.8rem 1.5rem 3rem;
+  }
+
+  > h2:nth-child(11) { text-transform: uppercase; }
+
+  .split:has(> .price-card) {
+    align-items: start;
+    gap: 1.4rem;
+  }
+
+  .price-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #f9fafa;
+    border-radius: 18px;
+    overflow: hidden;
+    padding-bottom: 2rem;
+    color: #000;
+  }
+
+  .price-card h3 {
+    align-self: stretch;
+    margin: 0;
+    padding: 1.6rem .6rem;
+    background: #54595f;
+    color: #fff;
+    font-size: 1.45rem;
+  }
+
+  .price-card.featured { padding-bottom: 2.6rem; }
+  .price-card.featured h3 { background: #14e39d; }
+
+  .price-card .amount {
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+    line-height: 1.1;
+    margin: 2.2rem 0 1.5rem;
+  }
+
+  .price-card sup {
+    font-size: .3em;
+    vertical-align: 1.9em;
+    margin-right: .15em;
+  }
+
+  .price-card ul {
+    display: block;
+    list-style: none;
+    align-self: stretch;
+    margin: 0 0 1.5rem;
+    padding: 0 2.5rem;
+    text-align: center;
+  }
+
+  .price-card li {
+    padding: .8rem 0;
+    border-bottom: 2px solid #ddd;
+  }
+
+  .price-card li:last-child { border: 0; }
+  .price-card.featured li { border-color: #14e39d; font-size: 1.15rem; }
+
+  .price-card li::before {
+    display: inline-grid;
+    place-items: center;
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: .8rem;
+    border: 2px solid #000;
+    border-radius: 50%;
+    font-size: .9em;
+    line-height: 1;
+    vertical-align: -.1em;
+  }
+
+  .price-card li.yes::before { content: "✓"; }
+  .price-card li.no::before { content: "✕"; }
+
+  .price-card .cta {
+    display: inline-block;
+    min-width: 12rem;
+    border-radius: 5px;
+  }
+}
+/* =========================================================
+   SOLAR INSTALLATION TRAINING: COURSE FEE FONT + FAQ
+========================================================= */
+.training.page .price-card { font-family: 'Roboto', sans-serif; }
+.training.page .price-card .amount { font-weight: 600; }
+.training.page .price-card .cta { font-size: 1.05rem; font-weight: 500; padding: .85rem 2rem; }
+
+.training.page > .faq { padding: 2.5rem 3% 4rem; }
+.training.page .faq > h2 { margin: 0 0 2rem; font-size: clamp(2rem, 3.4vw, 3.2rem); font-weight: 600; color: #222; }
+.training.page .faq-list { text-align: left; font-family: Helvetica, Arial, sans-serif; }
+.training.page .faq-list details { border: 0; border-radius: 0; padding: 0; background: #f9fafb; color: #444; }
+.training.page .faq-list summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.5rem 2.25rem; list-style: none; color: #000;
+  font-size: 1.1rem; font-weight: 700; cursor: pointer;
+}
+.training.page .faq-list summary::-webkit-details-marker { display: none; }
+.training.page .faq-list summary::after {
+  content: ''; flex-shrink: 0; width: 10px; height: 10px; margin-right: .3rem;
+  border: solid #000; border-width: 0 2px 2px 0;
+  transform: translateY(-3px) rotate(45deg);
+}
+.training.page .faq-list details[open] summary::after { content: '↑'; width: auto; height: auto; border: 0; transform: none; font-size: 1.6rem; font-weight: 400; line-height: 1; }
+.training.page .faq-answer { padding: .5rem 4.7rem 1.5rem; font-size: 1.1rem; }
+.training.page .faq-answer p { margin: 0 0 1rem; line-height: 1.5; }
+
+@media (max-width: 600px) {
+  .training.page .faq-list summary { padding: 1.1rem 1rem; font-size: 1rem; }
+  .training.page .faq-answer { padding: .25rem 1.25rem 1rem; font-size: 1rem; }
+}
+
+/* ===== MW PAGE: MATCH OLD DESIGN ===== */
+.training.page:has(.mw-hero) { background-color: #f9f9f9; }
+.training.page .mw-icon { width: 30px; height: 30px; color: var(--mw-coral); flex-shrink: 0; }
+.training.page .mw-hero ~ * .cta, .training.page .mw-hero-cta { text-transform: uppercase; font-weight: 500; }
+
+.training.page .mw-hero { width: min(100% - 36px, 1180px); padding-bottom: 34px; }
+.training.page .mw-hero-features { display: flex; flex-wrap: wrap; justify-content: center; width: 100%; gap: 30px; }
+.training.page .mw-hero-features .box { display: flex; align-items: center; gap: 14px; border: 0; background: none; padding: 0; }
+.training.page .mw-hero-features h3 { font-size: 1.4rem; font-weight: 400; }
+.training.page .mw-hero-features p { display: none; }
+.training.page .mw-hero-image { width: min(100%, 624px); height: auto; }
+.training.page .mw-hero-stats { position: relative; margin: -130px -26px -16px; padding: 130px 28px 34px; background: linear-gradient(transparent 50px, var(--mw-coral) 50px); }
+.training.page .mw-hero-stats::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 51px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath fill='%23d46e5f' d='M0 0C30 0 70 1 100 7V10H0Z'/%3E%3C/svg%3E") center / 100% 100%; }
+.training.page .mw-hero-stats .box { position: relative; flex-direction: row; justify-content: flex-start; align-items: center; gap: 18px; min-height: 82px; text-align: left; }
+.training.page .mw-hero-stats .mw-icon { color: #fff; }
+.training.page .mw-hero-stats h3, .training.page .mw-hero-stats p { grid-column: 2; }
+.training.page .mw-hero-stats .box { display: grid; grid-template-columns: auto 1fr; align-content: center; row-gap: 0; }
+.training.page .mw-hero-stats .mw-icon { grid-row: span 2; align-self: start; }
+.training.page .mw-hero-cta { margin-top: 0; min-width: min(420px, 100%); padding: 20px; font-size: 1.3rem; box-shadow: 0 0 0 100vmax var(--mw-coral); clip-path: inset(-34px -100vmax); }
+
+.training.page .mw-about .mw-about-primary .box { border: 0; background: none; padding: 0; }
+.training.page .mw-about .box .mw-icon { width: 130px; height: 130px; margin: 0 auto 24px; }
+.training.page .mw-about > .stack:last-child > .box { background: var(--mw-pink); border: 0; }
+.training.page .mw-about > .stack:last-child > .box .mw-icon { width: 70px; height: 70px; }
+.training.page .mw-about .split > div { display: grid; align-content: center; min-height: 180px; border-radius: 24px; }
+.training.page .mw-about .split > div:not(.stack) { border: 1px solid #444; }
+.training.page .mw-about .cta { justify-self: center; min-width: min(436px, 100%); padding: 18px; font-size: 1.3rem; }
+
+.training.page .mw-curriculum, .training.page .mw-instructors { padding-inline: 0; }
+.training.page .mw-curriculum { width: min(100% - 40px, 1440px); }
+.training.page .mw-curriculum > h2, .training.page .mw-instructors > h2 { text-transform: uppercase; }
+.training.page .mw-tabs { text-align: left; }
+.training.page .mw-tab-list { display: flex; justify-content: center; overflow-x: auto; }
+.training.page .mw-tab-list button { border: 0; background: none; padding: 1.2rem 1.8rem; font: inherit; font-weight: 600; color: #000; cursor: pointer; white-space: nowrap; }
+.training.page .mw-tab-list button[aria-selected="true"] { background: var(--mw-coral); color: #fff; }
+.training.page .mw-tab-panel { background: var(--mw-coral); padding: 2.5rem 1.4rem; color: #fff; }
+.training.page .mw-tab-panel p { margin: 0 0 1.5rem; }
+.training.page .mw-tab-panel ul { display: block; margin: 0 0 2rem; padding-left: 3.4rem; list-style: disc; }
+@media (max-width: 700px) { .training.page .mw-tab-list { justify-content: flex-start; } }
+
+.training.page .mw-instructors { width: min(100% - 40px, 1540px); }
+.training.page .mw-instructor-grid { gap: 24px; margin-bottom: 32px; }
+.training.page .mw-instructor-grid figure { padding: 44px 18px 60px; border-width: 2px; box-shadow: 0 0 12px rgba(0,0,0,.3); }
+.training.page .mw-instructor-grid figure img { width: min(180px, 100%); height: auto; aspect-ratio: 1; margin-bottom: 40px; }
+.training.page .mw-instructor-grid figcaption strong { font-size: 1.4rem; }
+.training.page .mw-instructor-grid figcaption br + * { margin-top: 16px; }
+.training.page .mw-instructor-grid figcaption { color: #777; }
+.training.page .mw-instructor-grid figcaption p { margin: 20px 0 0; font-size: 1.15rem; color: #444; }
+
+.training.page .mw-why .stack .stack { border: 2px solid var(--mw-coral); align-content: center; min-height: 180px; }
+.training.page .mw-why .stack .stack > div:first-child p { font-weight: 700; font-size: 1.15rem; }
+.training.page .mw-why .cta { min-width: min(420px, 100%); padding: 18px; font-size: 1.3rem; }
+.training.page .mw-cover { border: 0; border-radius: 0; background: center / cover; cursor: pointer; }
+.training.page .mw-why .mw-cover { border-radius: 0; }
+.training.page .mw-cover span { display: inline-grid; place-items: center; width: 100px; height: 100px; border: 5px solid #fff; border-radius: 50%; color: #fff; font-size: 2.5rem; }
+
+.training.page .mw-faq { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
+.training.page .mw-faq > h2 { text-align: left; font-weight: 500; font-size: clamp(2rem, 3.4vw, 3rem); }
+.training.page .mw-faq > .stack { gap: 0; text-align: left; font-family: Helvetica, Arial, sans-serif; }
+.training.page .mw-qa h3 { margin: 0; padding: 1.6rem 2.8rem; background: var(--mw-coral); color: #fff; font-size: 1.05rem; }
+.training.page .mw-qa p { margin: 0; padding: 2.2rem 2.8rem; color: #444; font-size: 1.1rem; line-height: 1.5; }
+@media (max-width: 800px) { .training.page .mw-faq { grid-template-columns: 1fr; } }

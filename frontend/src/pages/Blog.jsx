@@ -8,10 +8,10 @@ export default function Blog() {
   const posts = useFetch(`/api/content?limit=12&page=${page}`);
   return (
     <>
-      <h1>Blog</h1>
+      <h1 className="blog-heading">Blog</h1>
       <PostList {...posts} />
-      {page > 1 && <button onClick={() => setParams({ page: page - 1 })}>Newer</button>}
-      {posts.data && page < posts.data.pages && <button onClick={() => setParams({ page: page + 1 })}>Older</button>}
+      {page > 1 && <button className="blog-pagination-button" onClick={() => setParams({ page: page - 1 })}>Newer</button>}
+      {posts.data && page < posts.data.pages && <button className="blog-pagination-button" onClick={() => setParams({ page: page + 1 })}>Older</button>}
     </>
   );
 }

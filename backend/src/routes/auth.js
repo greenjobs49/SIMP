@@ -13,7 +13,7 @@ router.post('/login', rateLimit({ windowMs: 15 * 60 * 1000, limit: 10 }), async 
     return res.status(401).json({ message: 'Wrong email or password' });
   const token = jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '8h' });
   res.cookie('token', token, {
-    httpOnly: true, sameSite: 'lax',
+    httpOnly: true, sameSite: 'strict',
     secure: process.env.NODE_ENV === 'production', maxAge: 8 * 3600 * 1000
   }).json({ role: user.role });
 });

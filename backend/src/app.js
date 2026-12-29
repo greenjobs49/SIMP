@@ -17,6 +17,12 @@ export const app = express();
 app.set('trust proxy', 1);
 app.use(helmet());
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
+app.use((req, res, next) => {
+  const origin = req.get('origin');
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && origin && origin !== process.env.CLIENT_URL)
+    return res.status(403).json({ message: 'Not allowed' });
+  next();
+});
 // Keep the raw body: Razorpay webhook signatures are checked against it
 app.use(express.json({ limit: '1mb', verify: (req, res, buf) => { req.rawBody = buf; } }));
 app.use(cookieParser());
