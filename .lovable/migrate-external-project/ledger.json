@@ -1,0 +1,156 @@
+[
+  {
+    "capability": "code: public site (home, blog list, post/page by slug, header, footer)",
+    "source": "frontend/src (React + react-router)",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "code: admin (sign in, team management, change password)",
+    "source": "frontend/src/pages/Admin.jsx",
+    "outcome": "migrate",
+    "status": "implemented",
+    "next_action": "First Super Admin invited (srivastavavansh11@gmail.com); sign-in, team and password screens need checking after they verify the email and choose a password"
+  },
+  {
+    "capability": "schema: content, subscribers, ads, payments, enquiries, settings, redirects, users",
+    "source": "backend/src/models/index.js (Mongoose)",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "records: posts/pages, subscribers, ads, payments, enquiries, settings, redirects",
+    "source": "MongoDB Atlas (no export in archive)",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "User to export each MongoDB collection as JSON/CSV and attach"
+  },
+  {
+    "capability": "auth identities: staff users (email, role)",
+    "source": "MongoDB users collection, bcrypt + JWT cookie",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "User to export users (email, _id, role); import into legacy_users; verify first-login email + new password"
+  },
+  {
+    "capability": "authorization: superadmin / editor roles, editor publish restriction",
+    "source": "backend/src/middleware/auth.js, routes/content.js",
+    "outcome": "migrate",
+    "status": "implemented",
+    "next_action": "Rule covered by tests; needs a check with real editor and superadmin accounts"
+  },
+  {
+    "capability": "content API: list/search/category filter, by slug, staff create/update, superadmin delete, HTML sanitising",
+    "source": "backend/src/routes/content.js",
+    "outcome": "migrate",
+    "status": "implemented",
+    "next_action": "Public list/by-slug/sanitising verified in browser; staff writes have no screen in the source and are unexercised"
+  },
+  {
+    "capability": "newsletter: subscribe, list, CSV export, remove",
+    "source": "backend/src/routes/newsletter.js",
+    "outcome": "migrate",
+    "status": "implemented",
+    "next_action": "Subscribe verified in browser; admin list/export/remove have no screen in the source and are unexercised"
+  },
+  {
+    "capability": "ads: public by placement, admin CRUD",
+    "source": "backend/src/routes/ads.js",
+    "outcome": "migrate",
+    "status": "implemented",
+    "next_action": "No screen in the source; unexercised"
+  },
+  {
+    "capability": "site: categories, enquiries, settings, SEO-missing report, redirects CRUD",
+    "source": "backend/src/routes/site.js",
+    "outcome": "migrate",
+    "status": "implemented",
+    "next_action": "No screens in the source; unexercised"
+  },
+  {
+    "capability": "uploaded file bytes: staff image upload (JPG/PNG/WebP, 5MB)",
+    "source": "backend/src/routes/media.js (local disk or S3 when S3_BUCKET set)",
+    "outcome": "migrate to Lovable Cloud storage",
+    "status": "implemented",
+    "next_action": "Private bucket served at /media/<name>; upload unexercised (no screen in source); existing S3/uploads files need export if any"
+  },
+  {
+    "capability": "external media: WordPress images at solarismypassion.com/wp-content/uploads",
+    "source": "frontend/src/lib/wp.js",
+    "outcome": "preserve (still hot-linked)",
+    "status": "verified",
+    "next_action": "Cutover: copy images before DNS changes or they break"
+  },
+  {
+    "capability": "external provider: Razorpay orders, verify, webhook",
+    "source": "backend/src/routes/payments.js",
+    "outcome": "preserve provider",
+    "status": "blocked",
+    "next_action": "User declined the Razorpay connection card; no payment code written. Connect Razorpay to continue"
+  },
+  {
+    "capability": "public endpoints: /sitemap.xml, /robots.txt, /api/health",
+    "source": "backend/src/routes/seo-files.js, app.js",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "/api/health now lives at /api/public/health"
+  },
+  {
+    "capability": "public endpoints: stored 301/302 redirects on GET",
+    "source": "backend/src/app.js",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "webhooks: POST /api/payments/webhook/ (Razorpay)",
+    "source": "backend/src/routes/payments.js",
+    "outcome": "migrate to /api/public/razorpay-webhook",
+    "status": "blocked",
+    "next_action": "Waits on Razorpay connection; then update URL in Razorpay dashboard"
+  },
+  {
+    "capability": "rate limiting on login, newsletter, enquiries",
+    "source": "express-rate-limit",
+    "outcome": "not carried over (no platform primitive)",
+    "status": "accepted-gap",
+    "next_action": "Told user"
+  },
+  {
+    "capability": "one-off scripts: WordPress->Mongo migrate, localize-media, seed-admin",
+    "source": "backend/scripts",
+    "outcome": "not migrated (local tooling); first admin created via Cloud",
+    "status": "pending",
+    "next_action": "First Super Admin invited (srivastavavansh11@gmail.com); awaiting email verification and password setup"
+  },
+  {
+    "capability": "schedules",
+    "source": "none found",
+    "outcome": "absent",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "secrets: MONGO_URI, JWT_SECRET, WP_DB_*, ADMIN_*, S3/AWS, RAZORPAY_*",
+    "source": "backend/.env.example",
+    "outcome": "MONGO/JWT/WP/S3 replaced by Cloud; Razorpay via connection; EDITOR_CAN_PUBLISH + SITE_URL kept as settings",
+    "status": "pending",
+    "next_action": "User should rotate the MongoDB password and JWT secret exposed in .env.example"
+  },
+  {
+    "capability": "cutover: DNS, Razorpay webhook URL, WordPress image hosting",
+    "source": "README.md",
+    "outcome": "user action",
+    "status": "pending",
+    "next_action": "After publish"
+  },
+  {
+    "capability": "verification",
+    "source": "-",
+    "outcome": "-",
+    "status": "partial",
+    "next_action": "Build, public routes, content read, redirect, sitemap, subscribe write and first-admin setup-link request verified; full auth flow and staff functions pending"
+  }
+]

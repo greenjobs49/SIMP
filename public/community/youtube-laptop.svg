@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <rect width="640" height="400" fill="#171012"/>
+  <circle cx="524.8" cy="72.0" r="88.0" fill="#FF0000" opacity="0.22"/>
+  <circle cx="102.4" cy="336.0" r="112.00000000000001" fill="#FF0000" opacity="0.14"/>
+  <text x="320.0" y="188.0" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="41.6" font-weight="800" fill="#FFFFFF">YouTube laptop</text>
+  <text x="320.0" y="236.0" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="22.400000000000002" font-weight="600" fill="#FFFFFF" opacity="0.72">Video preview placeholder</text>
+</svg>

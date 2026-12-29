@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" width="600" height="500">
+  <rect width="600" height="500" fill="#FFF5E5"/>
+  <circle cx="491.99999999999994" cy="90.0" r="110.0" fill="#FFB02E" opacity="0.22"/>
+  <circle cx="96.0" cy="420.0" r="140.0" fill="#FFB02E" opacity="0.14"/>
+  <text x="300.0" y="235.0" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="39.0" font-weight="800" fill="#0D2340">Two engineers</text>
+  <text x="300.0" y="295.0" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="21.000000000000004" font-weight="600" fill="#0D2340" opacity="0.72">Laptop photo placeholder</text>
+</svg>

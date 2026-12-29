@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+  <title id="title">Course photo 3</title>
+  <desc id="desc">Replaceable placeholder for bess design.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D2340"/>
+      <stop offset="1" stop-color="#294D70"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#416785"/>
+      <stop offset="1" stop-color="#173652"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="640" fill="url(#bg)"/>
+  <circle cx="500" cy="140" r="76" fill="#FFB02E" opacity=".95"/>
+  <circle cx="500" cy="140" r="112" fill="none" stroke="#FFB02E" stroke-width="2" opacity=".3"/>
+  <path d="M0 430L640 265V640H0Z" fill="#0A1C32" opacity=".55"/>
+  <path d="M70 390L510 285L590 500L150 605Z" fill="url(#panel)" stroke="#FFB02E" stroke-width="5"/>
+  <g stroke="#DCE6EF" stroke-width="3" opacity=".65">
+    <path d="M150 371L230 586M230 351L310 566M310 332L390 546M390 312L470 527M470 293L550 507"/>
+    <path d="M100 443L540 338M120 500L560 395M140 556L580 451"/>
+  </g>
+  <rect x="165" y="270" width="310" height="100" rx="22" fill="#FFFFFF" opacity=".96"/>
+  <text x="320" y="312" text-anchor="middle" fill="#0D2340" font-family="Manrope, Arial, sans-serif" font-size="25" font-weight="800">Course photo 3</text>
+  <text x="320" y="346" text-anchor="middle" fill="#C77700" font-family="Manrope, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1">BESS DESIGN</text>
+</svg>
