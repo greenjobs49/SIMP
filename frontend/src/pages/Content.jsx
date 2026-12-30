@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import DOMPurify from 'dompurify';
 import { decode } from '../lib/wp.js';
+import { AdSlot } from '../components/AdSlot.jsx';
 import useFetch from '../lib/useFetch.js';
 
 DOMPurify.addHook('uponSanitizeElement', (node, data) => {
@@ -25,6 +26,7 @@ export default function Content() {
     <article>
       <h1>{decode(data.title)}</h1>
       <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(data.html || '') }} />
+      {data.type === 'post' && <AdSlot placement="blog" />}
     </article>
   );
 }

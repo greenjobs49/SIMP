@@ -20,6 +20,10 @@ const trainingPages = [
 export default function App() {
   const { pathname, hash } = useLocation();
 
+  const isAdminRoute =
+    pathname === "/simp-control" ||
+    pathname === "/simp-control/";
+
   useEffect(() => {
     if (hash) {
       const targetId = decodeURIComponent(hash.slice(1));
@@ -37,7 +41,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteHeader />
+      {!isAdminRoute && <SiteHeader />}
 
       <main className="w-full min-w-0">
         <Routes>
@@ -52,16 +56,9 @@ export default function App() {
             }
           />
 
-          <Route
-            path="/admin"
-            element={
-              <div className="mx-auto max-w-6xl px-[5%] py-10">
-                <Admin />
-              </div>
-            }
-          />
+          <Route path="/simp-control" element={<Admin />} />
+          <Route path="/simp-control/" element={<Admin />} />
 
-          {/* Training pages */}
           {trainingPages.map(({ slug }) => (
             <Route
               key={slug}
@@ -70,16 +67,13 @@ export default function App() {
             />
           ))}
 
-          {/* SIMP Awards: correct WordPress URL */}
           <Route path="/awards" element={<Content />} />
 
-          {/* Redirect old URL to the correct URL */}
           <Route
             path="/simp-awards"
             element={<Navigate to="/awards/" replace />}
           />
 
-          {/* All remaining WordPress content pages */}
           <Route
             path="*"
             element={
@@ -91,7 +85,7 @@ export default function App() {
         </Routes>
       </main>
 
-      <SiteFooter />
+      {!isAdminRoute && <SiteFooter />}
     </div>
   );
 }

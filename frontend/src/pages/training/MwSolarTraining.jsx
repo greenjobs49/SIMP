@@ -2,6 +2,7 @@ import { upload } from '../../lib/wp.js';
 import './training.css';
 import './page.css';
 import { Children, useState } from 'react';
+import useTrainingSettings from "../../lib/useTrainingSettings";
 
 const paths = {
   laptop: 'M4 5h16v11H4zM2 19h20',
@@ -41,6 +42,8 @@ function VideoCover() {
 
 
 export default function MwSolarTraining() {
+  const { settings } = useTrainingSettings("mw-solar-training");
+  const { price, startDate, duration, recordedSessions, bookingUrl, offerText } = settings;
   return (
     <div className="training page">
       <section className="stack mw-hero" style={{ backgroundImage: 'url("' + upload("2025/03/owHwWS3i9kWLlXYD1xRdLzP8Ms.png") + '")' }}>
@@ -51,18 +54,37 @@ export default function MwSolarTraining() {
           <div className="box"><Icon name="student" /><h3>{"Limited Seats"}</h3><p>{""}</p></div>
         </div>
         <img className="mw-hero-image" src={upload("2025/04/mw-solar-plant-training.png")} alt="Solar panels installed in a utility-scale solar plant" loading="lazy" />
-        <div className="split mw-hero-stats" style={{"--n": 4}}>
-          <div className="box"><Icon name="rupee" /><h3>{"Training Free"}</h3><p>{"₹45000 + 18% GST"}</p></div>
-          <div className="box"><Icon name="calendar" /><h3>{"Date"}</h3><p>{"16th December, 2026"}</p></div>
-          <div className="box"><Icon name="clock" /><h3>{"Training Duration"}</h3><p>{"7 Weeks"}</p></div>
-          <div className="box"><Icon name="devices" /><h3>{"Recorded Sessions"}</h3><p>{"1 Year Free"}</p></div>
+        <div className="split mw-hero-stats" style={{ "--n": 4 }}>
+        <div className="box">
+          <Icon name="rupee" />
+          <h3>Training Fee</h3>
+          <p>{price}</p>
         </div>
-        <a className="cta mw-hero-cta" href={"https://pay.solarismypassion.com/checkout/product/2e136134-a15c-4fbd-b89a-7cd75086ffea?template=8"} target="_blank" rel="noreferrer" style={{"background": "rgb(255, 255, 255)", "color": "rgb(0, 90, 148)"}}>{"BOOK Your SEAt Today"}</a>
+
+        <div className="box">
+          <Icon name="calendar" />
+          <h3>Date</h3>
+          <p>{startDate}</p>
+        </div>
+
+        <div className="box">
+          <Icon name="clock" />
+          <h3>Training Duration</h3>
+          <p>{duration}</p>
+        </div>
+
+        <div className="box">
+          <Icon name="devices" />
+          <h3>Recorded Sessions</h3>
+          <p>{recordedSessions}</p>
+        </div>
+      </div>
+        <a className="cta mw-hero-cta" href={bookingUrl} target="_blank" rel="noreferrer" style={{"background": "rgb(255, 255, 255)", "color": "rgb(0, 90, 148)"}}>{"BOOK Your SEAt Today"}</a>
       </section>
       <div className="mw-marquee" role="region" aria-label="Winter offer announcement">
         <div className="mw-marquee-track">
-          <span>Winter Offer get 11% OFF! 💰 Pay just ₹40,000 + GST instead of ₹53,100 — Limited seats. Don’t miss this opportunity to level up!</span>
-          <span aria-hidden="true">Winter Offer get 11% OFF! 💰 Pay just ₹40,000 + GST instead of ₹53,100 — Limited seats. Don’t miss this opportunity to level up!</span>
+          <span>{offerText}</span>
+          <span aria-hidden="true">{offerText}</span>
         </div>
       </div>
       <h2 className="mw-section-title">{"ABOUT THE KW TO MW SOLAR TRAINING"}</h2>
@@ -83,7 +105,7 @@ export default function MwSolarTraining() {
               <div style={{ color: "rgb(25, 25, 25)" }}>{" "}<p>{"Introduces advanced topics like SCADA and energy management."}</p>{" "}</div>
             </div>
           </div>
-          <a className="cta" href={"https://pay.solarismypassion.com/checkout/product/2e136134-a15c-4fbd-b89a-7cd75086ffea?template=8"} target="_blank" rel="noreferrer" style={{"background": "rgb(212, 110, 95)", "color": "rgb(255, 255, 255)"}}>{"BOOK Your SEAt Today"}</a>
+          <a className="cta" href={bookingUrl} target="_blank" rel="noreferrer" style={{"background": "rgb(212, 110, 95)", "color": "rgb(255, 255, 255)"}}>{"BOOK Your SEAt Today"}</a>
         </div>
       </div>
       <div className="stack mw-curriculum">
@@ -95,7 +117,7 @@ export default function MwSolarTraining() {
           <details><summary>{"Fourth Week"}</summary><p><strong>{"Metering"}</strong></p><ul><li>{"Where are the meters installed?"}</li><li>{"If there is only 1 transformer of 2MW and 2 Solar Plants of 1MW each, where are the meters installed?"}</li><li>{"How is the generation divided between same SPV but two different consumers?"}</li><li>{"If there is a Solar Park where we have installed 7-8 projects, how is the reading taken?"}</li><li>{"Is there any problem of Power Factor"}</li><li>{"Generation meters are installed near the plant or the substation"}</li><li>{"Auxiliary transformer is installed for load, purpose, for separate meter is installed- where is the transformer connected?"}</li></ul><p><strong>{"Sub-station"}</strong></p><ul><li>{"What are the things to look if we want to connect our plant to that specific Substation Rural or 11KVA substation"}</li><li>{"Which sub-station (kVAs) is preferred to connect the Solar Park to?"}</li><li>{"Is there any difference in rates per Unit if we connect it to different substations"}</li><li>{"Process of Grid Connectivity"}</li><li>{"How much permission can we get on one sub-station to install solar?"}</li><li>{"What if the sub-station is under Maha Transco?"}</li><li>{"What if there is frequent load shedding on the sub-station"}</li><li>{"Which is the most preferred sub-station to install a Solar Park? 11KV, 22KV"}</li><li>{"What if the sub-station is of 5MW and usage on that sub-station is only 1MW? Does the electricity generated from the solar plant goes waste or it is utilized?"}</li><li>{"What if there is frequent power cuts on the sub-station?"}</li><li>{"Can we ask the sub-station in charge not to cut off the power during day time?"}</li></ul><p><strong>{"Charges/ Losses"}</strong></p><ul><li>{"How many types of Charges are applicable depending up on Sub-stations?"}</li><li>{"Cross-subsidy surcharge, Additional Surcharge, Wheeling Charges, Wheeling Losses?"}</li><li>{"Means the end consumer has to pay all the charges & the charges in Electricity Bill also?"}</li><li>{"How many types of Charges are applicable depending up Capex, Opex Projects?"}</li><li>{"Charges for Captive, Group Captive, Open Access"}</li><li>{"Is there any difference of losses depending up on kVA ratings i.e. 11kVA, 22kVA"}</li><li>{"Taxes for intra state?"}</li><li>{"What if the DISCOM companies are different like Tata Power, Torrent Power, Karnatak"}</li><li>{"Express Feeder Criteria?"}</li></ul><p><strong>{"Capex/ Opex"}</strong></p><ul><li>{"How much partnership is required to decide that the project is Opex or Capex"}</li><li>{"How much power is to be purchased by the customer to be a Capex Consumer"}</li><li>{"To be a Capex User is it necessary to be owner of the land? Or owner of the project is only necessary"}</li></ul><p><strong>{"SPV"}</strong></p><ul><li>{"What is a SPV?"}</li><li>{"Do we need to form a SPV to develop a solar park?"}</li><li>{"What are conditions of it?"}</li><li>{"How much time & money is required to do that?"}</li><li>{"Who gets the benefit of GST?"}</li><li>{"Who gets the benefit of Depreciation?"}</li><li>{"Can an existing company be considered as a SPV?"}</li></ul></details>
           <details><summary>{"Fifth Week"}</summary><p><strong>{"Time required developing a solar park"}</strong></p><ul><li>{"What things we need to do before developing a Solar Park?"}</li><li>{"What is Grid Connectivity?"}</li><li>{"For how much time is grid connectivity valid?"}</li><li>{"What if the time taken to develop the park goes beyond the time limit for Grid Connectivity"}</li><li>{"How much charges are required for Grid Connectivity?"}</li><li>{"Can I meet clients who want to purchase electricity from us? By keeping the permissions ready"}</li><li>{"Would be good if I get a PPA Agreement"}</li><li>{"Are there any nearby Solar Parks? Can we visit these parks?"}</li><li>{"Material List"}</li><li>{"Scope of Work"}</li><li>{"How many LA are required?"}</li><li>{"Weather Monitoring"}</li><li>{"What if we do not get resistance for earthing?"}</li><li>{"Is there any road width criteria"}</li></ul><p><strong>{"Regulations"}</strong></p><ul><li>{"How much % Banking Charges are applicable on Unit exported?Are units lapsed if they are not used in 15 min slot?"}</li><li>{"Or is it like Net-metering?"}</li><li>{"If I want to supply 5 plants of 200kW i.e. 1MW, do I have to use separate meters each or it will be divided only on paper?"}</li><li>{"What are the factors to see if the Load is HT or LT?"}</li></ul><p><strong>{"To get"}</strong></p><ul><li>{"Quotation of Solar Open AccessGeneration Report"}</li><li>{"Electricity Bills of the consumers purchasing power through Open Access"}</li><li>{"GRs we need to study"}</li><li>{"Companies dealing in Open Access"}</li><li>{"Project Reports"}</li><li>{"PPA Agreements of some customers"}</li><li>{"How big is the market"}</li><li>{"Can we start meeting Builders, Clients?"}</li><li>{"How much time is required to develop the whole project"}</li></ul><p><strong>{"Opportunities"}</strong></p><ul><li>{"Can we meet Housing Societies to opt for Open Access? Townships"}</li><li>{"Malls"}</li><li>{"Hospitals"}</li><li>{"IT Companies"}</li><li>{"Stone Crushers"}</li></ul><p><strong>{"Costing"}</strong></p><ul><li>{"Is there any kind of subsidy to install Open Access Plant?"}</li><li>{"Loan availability"}</li></ul></details>
         </WeekTabs>
-        <a className="cta" href={"https://pay.solarismypassion.com/checkout/product/2e136134-a15c-4fbd-b89a-7cd75086ffea?template=8"} target="_blank" rel="noreferrer" style={{"background": "rgb(212, 110, 95)", "color": "rgb(255, 255, 255)"}}>{"BOOK Your SEAt Today"}</a>
+        <a className="cta" href={bookingUrl} target="_blank" rel="noreferrer" style={{"background": "rgb(212, 110, 95)", "color": "rgb(255, 255, 255)"}}>{"BOOK Your SEAt Today"}</a>
       </div>
       <div className="stack mw-instructors">
         <h2 style={{ color: "rgb(0, 0, 0)" }}>{"Meet Your Instructors"}</h2>
@@ -113,7 +135,7 @@ export default function MwSolarTraining() {
           <figure><img src={upload("2025/08/1662108482555.jpeg")} alt={"Mr. Laxman Kanade"} loading="lazy" /><figcaption><strong>{"Mr. Laxman Kanade"}</strong><br />{"Head - Operations"}<p>{"B. U. Bhandari Energy Pvt. Ltd."}</p></figcaption></figure>
           <figure><img src={upload("2025/08/raman-laddha.jpg")} alt={"Mr. Raman Ladda"} loading="lazy" /><figcaption><strong>{"Mr. Raman Ladda"}</strong><br />{"Director"}<p>{"InfiSol Energy Limited"}</p></figcaption></figure>
         </div>
-        <a className="cta" href={"https://pay.solarismypassion.com/checkout/product/2e136134-a15c-4fbd-b89a-7cd75086ffea?template=8"} target="_blank" rel="noreferrer" style={{"background": "rgb(212, 110, 95)", "color": "rgb(255, 255, 255)"}}>{"BOOK Your SEAt Today"}</a>
+        <a className="cta" href={bookingUrl} target="_blank" rel="noreferrer" style={{"background": "rgb(212, 110, 95)", "color": "rgb(255, 255, 255)"}}>{"BOOK Your SEAt Today"}</a>
       </div>
       <div className="mw-marquee" role="region" aria-label="MW solar training highlights">
         <div className="mw-marquee-track mw-marquee-track-reverse">
@@ -151,13 +173,13 @@ export default function MwSolarTraining() {
             <div style={{ color: "rgb(0, 0, 0)" }}>{" "}<p>{"Network for MW Success"}</p>{" "}</div>
             <div style={{ color: "rgb(0, 0, 0)" }}>{" "}<p>{"Network with key industry experts to forge valuable connections for future growth and opportunities in the MW sector."}</p>{" "}</div>
           </div>
-          <a className="cta" href={"https://pay.solarismypassion.com/checkout/product/2e136134-a15c-4fbd-b89a-7cd75086ffea?template=8"} target="_blank" rel="noreferrer" style={{"background": "rgb(212, 110, 95)", "color": "rgb(255, 255, 255)"}}>{"BOOK Your SEAt Today"}</a>
+          <a className="cta" href={bookingUrl} target="_blank" rel="noreferrer" style={{"background": "rgb(212, 110, 95)", "color": "rgb(255, 255, 255)"}}>{"BOOK Your SEAt Today"}</a>
         </div>
       </div>
       <div className="split mw-faq" style={{"--n": 2}}>
         <h2 style={{ color: "rgb(7, 26, 52)" }}>{"Frequently Asked Questions"}</h2>
         <div className="stack">
-          <div className="mw-qa"><h3>{"What is the course fee?"}</h3><p>{" The course fee is ₹45,000 + 18% GST "}</p></div>
+          <div className="mw-qa"><h3>{"What is the course fee?"}</h3><p>The course fee is {price}</p></div>
           <div className="mw-qa"><h3>{"Who should attend these sessions?"}</h3><p>{" These sessions are ideal for solar energy professionals, project managers, engineers, and anyone interested in expanding their knowledge of solar power systems from small-scale (kW) to large-scale (MW) installations. "}</p></div>
           <div className="mw-qa"><h3>{"How long is the course?"}</h3><p>{" The course runs for 7 weeks, with detailed modules designed to provide you comprehensive knowledge. "}</p></div>
           <div className="mw-qa"><h3>{"What are the prerequisites for enrolling in this course?"}</h3><p>{" A basic understanding of solar energy systems is recommended. However, the course is structured to accommodate both beginners and experienced professionals. "}</p></div>

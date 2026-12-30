@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { upload } from '../../lib/wp.js';
+import useTrainingSettings from '../../lib/useTrainingSettings.js';
 import './page.css';
 
 const BOOK_URL = 'https://pay.solarismypassion.com/checkout/product/d79fc15d-c9bc-44dc-a9d2-772e56f894a1?template=1';
@@ -97,8 +98,8 @@ function Slider({ items, perView = 1, delay = 5000, arrows = true, dots = true, 
   );
 }
 
-const Book = ({ light = false }) => (
-  <a className={`bess-btn${light ? ' bess-btn-light' : ''}`} href={BOOK_URL} target="_blank" rel="noreferrer">BOOK YOUR SEAT</a>
+const Book = ({ light = false, href }) => (
+  <a className={`bess-btn${light ? ' bess-btn-light' : ''}`} href={href} target="_blank" rel="noreferrer">BOOK YOUR SEAT</a>
 );
 
 const Topic = ({ title, text, className = '', icon, iconClass = '' }) => (
@@ -109,16 +110,17 @@ const Topic = ({ title, text, className = '', icon, iconClass = '' }) => (
   </article>
 );
 
-const STATS = [
-  ['rupee', 'Training Fee', '₹15000 + 18% GST'],
-  ['calendar', 'Date', '5th to 9th April 2027'],
-  ['clock', 'Training Duration', '5 Days'],
-  ['arrow', 'Location', 'Pune'],
+const stats = (s) => [
+  ['rupee', 'Training Fee', s.price],
+  ['calendar', 'Date', s.startDate],
+  ['clock', 'Training Duration', s.duration],
+  ['arrow', 'Location', s.location],
 ];
 
 const MICRO = 'Practical exposure to installing microinverters, ideal for module-level monitoring, safety, and performance optimization.';
 
 export default function PracticalSolarTraining() {
+  const { settings: s } = useTrainingSettings("practical-solar-training");
   return (
     <div className="bess pst">
       <section className="bess-hero" style={{ backgroundImage: 'url("/uploads/wp/2025/03/owHwWS3i9kWLlXYD1xRdLzP8Ms.png")' }}>
@@ -135,14 +137,14 @@ export default function PracticalSolarTraining() {
             <path d="M0 4C200 0 700 0 1180 52V60H0Z" />
           </svg>
           <div className="bess-stats">
-            {STATS.map(([icon, label, value]) => (
+            {stats(s).map(([icon, label, value]) => (
               <div className="bess-stat" key={label}>
                 <Icon name={icon} />
                 <div><span>{label}</span><strong>{value}</strong></div>
               </div>
             ))}
           </div>
-          <Book light />
+          <Book light href={s.bookingUrl} />
         </div>
       </section>
 
@@ -164,7 +166,7 @@ export default function PracticalSolarTraining() {
             <Topic className="bess-mint" title="Solar Water Heater Setup" text="Train on assembling and installing solar water heating systems, including plumbing, tilt angle, and system insulation." />
           </div>
           <Topic className="bess-mint" title="Factory Visit" text="We will also visit the Solac inverter factory." />
-          <Book />
+          <Book href={s.bookingUrl} />
         </div>
       </section>
 
@@ -186,7 +188,7 @@ export default function PracticalSolarTraining() {
         <h2 className="bess-title">Learn From Manufacturers</h2>
         <p className="pst-intro">Our solar training empowers you to learn directly from manufacturers—mastering cutting-edge techniques, troubleshooting real-world challenges, and staying ahead in the renewable energy industry.</p>
         <Slider className="pst-logos" perView={3} items={LOGOS} />
-        <Book />
+        <Book href={s.bookingUrl} />
         <h2 className="bess-title pst-second-title">Practical Training Highlights</h2>
         <Slider className="pst-highlights" perView={3} arrows={false}
           items={HIGHLIGHTS.map((src) => [src, 'Practical training session'])} />

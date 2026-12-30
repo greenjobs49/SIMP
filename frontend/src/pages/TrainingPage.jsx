@@ -5,6 +5,8 @@ import MwSolarTraining from "./training/MwSolarTraining.jsx";
 import BessTraining from "./training/BessTraining.jsx";
 import PracticalSolarTraining from "./training/PracticalSolarTraining.jsx";
 
+import { AdSlot } from "../components/AdSlot.jsx";
+
 const pages = {
   "solar-business-training": SolarBusinessTraining,
   "solar-installation-training": SolarInstallationTraining,
@@ -27,5 +29,10 @@ export default function TrainingPage({ slug }) {
     );
   }
 
-  return <Page />;
+  return (
+    <>
+      <Page />
+      <AdSlot placement="training" />
+    </>
+  );
 }

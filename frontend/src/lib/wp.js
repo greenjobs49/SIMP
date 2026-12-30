@@ -2,4 +2,4 @@
 export const decode = (text = '') => new DOMParser().parseFromString(text, 'text/html').body.textContent;
 
 // Temporary: images still come from the live site until they are moved to S3
-export const upload = path => `/uploads/wp/${path}`;
+export const upload = path => (/^(https?:|\/)/.test(path) ? path : `/uploads/wp/${path}`);

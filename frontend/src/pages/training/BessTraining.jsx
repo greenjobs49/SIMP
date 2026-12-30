@@ -1,4 +1,5 @@
 import { upload } from '../../lib/wp.js';
+import useTrainingSettings from '../../lib/useTrainingSettings.js';
 import './page.css';
 
 const JOIN_URL = 'https://pay.solarismypassion.com/checkout/product/db8aaeaa-1d54-4702-98e0-3e44bf9eea3e?template=1';
@@ -19,8 +20,8 @@ const Icon = ({ name, className = '' }) => (
   </svg>
 );
 
-const JoinButton = ({ light = false }) => (
-  <a className={`bess-btn${light ? ' bess-btn-light' : ''}`} href={JOIN_URL} target="_blank" rel="noreferrer">
+const JoinButton = ({ light = false, href }) => (
+  <a className={`bess-btn${light ? ' bess-btn-light' : ''}`} href={href} target="_blank" rel="noreferrer">
     JOIN NOW
   </a>
 );
@@ -33,11 +34,11 @@ const Day = ({ title, items, className = '', children }) => (
   </article>
 );
 
-const STATS = [
-  ['devices', 'Starting From', '15 January, 2027'],
-  ['rupee', 'Training Fee', '₹10,000 + 18% GST'],
-  ['clock', 'Training Duration', '2 Weeks'],
-  ['devices', 'Sessions Time', '6:30 PM to 8:30 PM'],
+const stats = (s) => [
+  ['devices', 'Starting From', s.startDate],
+  ['rupee', 'Training Fee', s.price],
+  ['clock', 'Training Duration', s.duration],
+  ['laptop', 'Sessions Time', s.timings],
 ];
 
 const INSTRUCTORS = [
@@ -66,6 +67,7 @@ const Reason = ({ title, text, className = '' }) => (
 );
 
 export default function BessTraining() {
+  const { settings: s } = useTrainingSettings("bess-training");
   return (
     <div className="bess">
       <section className="bess-hero" style={{ backgroundImage: 'url("/uploads/wp/2025/03/owHwWS3i9kWLlXYD1xRdLzP8Ms.png")' }}>
@@ -81,14 +83,14 @@ export default function BessTraining() {
             <path d="M0 4C200 0 700 0 1180 52V60H0Z" />
           </svg>
           <div className="bess-stats">
-            {STATS.map(([icon, label, value]) => (
+            {stats(s).map(([icon, label, value]) => (
               <div className="bess-stat" key={label}>
                 <Icon name={icon} />
                 <div><span>{label}</span><strong>{value}</strong></div>
               </div>
             ))}
           </div>
-          <JoinButton />
+          <JoinButton href={s.bookingUrl} />
         </div>
       </section>
 
@@ -119,7 +121,7 @@ export default function BessTraining() {
           </div>
           <Day className="bess-mint" title="Day 7. Topic As Per Demand"
             items={['Advanced Topics', 'Troubleshooting & Maintenance', 'BMS & EMS Overview', 'Safety Standards & Best Practices', 'Q&A / Discussion']} />
-          <JoinButton />
+          <JoinButton href={s.bookingUrl} />
         </div>
       </section>
 
@@ -137,7 +139,7 @@ export default function BessTraining() {
             </figure>
           ))}
         </div>
-        <JoinButton />
+        <JoinButton href={s.bookingUrl} />
       </section>
 
       <section className="bess-why">
@@ -157,7 +159,7 @@ export default function BessTraining() {
             </div>
             <div>
               <Reason className="bess-cert" title="Stand Out with Certification" text="Gain credibility and showcase your expertise in a billion-dollar industry." />
-              <div className="bess-cta-strip"><JoinButton light /></div>
+              <div className="bess-cta-strip"><JoinButton light href={s.bookingUrl} /></div>
             </div>
           </div>
         </div>

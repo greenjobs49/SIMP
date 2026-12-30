@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { upload } from '../../lib/wp.js';
 import './training.css';
 import './page.css';
+import useTrainingSettings from "../../lib/useTrainingSettings";
 
 const weeklyCurriculum = [
   { title: 'First Week', topics: ['Why Solar? Business & Job Opportunities in Solar Industry', 'Basics of Electronics & Components of Grid-Connected Rooftop Solar (GCRT)', 'Solar Modules – Types, Certifications, ALMM, DCR, IV Curve, Specifications & Pricing', 'Solar Inverters – Types, Selection, Design, Specifications & Pricing', 'Mounting Structures – Types, Standards, Selection & Cost', 'Balance of System (BOS) – DC & AC Wiring, ACDB/DCDB Selection & Sizing', 'Metering Arrangements – Net, Gross, Behind-the-Meter, Open Access, VNM, GNM'] },
@@ -185,9 +186,30 @@ function Instructor([name, role, company, image]) {
   );
 }
 
-function CTA({ children = 'ENQUIRE NOW', id = '186e8ebf-d0d5-475b-b549-612200c921a9', color = 'rgb(20, 227, 157)' }) {
-  return <a className="cta" href={`https://pay.solarismypassion.com/checkout/product/${id}?template=1`} target="_blank" rel="noreferrer" style={{ background: color, color: '#fff' }}>{children}</a>;
+
+function CTA({
+  children = "ENQUIRE NOW",
+  id = "186e8ebf-d0d5-475b-b549-612200c921a9",
+  url,
+  color = "rgb(20, 227, 157)",
+}) {
+  const checkoutUrl =
+    url ||
+    `https://pay.solarismypassion.com/checkout/product/${id}?template=1`;
+
+  return (
+    <a
+      className="cta"
+      href={checkoutUrl}
+      target="_blank"
+      rel="noreferrer"
+      style={{ background: color, color: "#fff" }}
+    >
+      {children}
+    </a>
+  );
 }
+
 
 const white = { color: '#fff' };
 const blue = { backgroundColor: 'rgb(0, 90, 148)' };
@@ -198,6 +220,8 @@ const Audience = ({ title, text, style }) => (
 );
 
 export default function SolarInstallationTraining() {
+  const { settings } = useTrainingSettings("solar-installation-training");
+  const amounts = [settings.onlinePrice, settings.price, settings.recordedPrice];
   return (
     <div className="training page">
       <div className="stack" style={{ backgroundImage: 'radial-gradient(at 50% 0%, rgb(65, 105, 225) 0%, rgb(7, 26, 52) 42%)' }}>
@@ -210,13 +234,22 @@ export default function SolarInstallationTraining() {
             <VideoCover />
             <div className="stack">
               <div style={white}><p>Join our 5-day practical 40+ days online certification course for a deep dive into solar energy. Learn theory and hands-on installation from industry experts. Perfect for beginners and professionals.</p></div>
-              <CTA>ENQUIRE NOW ➤<small>Limited Seats!</small></CTA>
+              <CTA url={settings.bookingUrl}>ENQUIRE NOW ➤<small>Limited Seats!</small></CTA>
             </div>
           </div>
-          <div className="split" style={{ '--n': 4 }}>
-            {['Starting From 21st March, 2027', 'Fee: 42,000 (Inclusive GST)', '40 Live + 5 Practical Sessions', 'Timings: 6:30pm to 8:30pm'].map((t) => <div key={t} style={white}><p>{t}</p></div>)}
+          <div className="split" style={{ "--n": 4 }}>
+            {[
+              `Starting From ${settings.startDate}`,
+              `Fee: ₹${settings.price} (Inclusive GST)`,
+              settings.duration,
+              `Timings: ${settings.timings}`,
+            ].map((t) => (
+              <div key={t} style={white}>
+                <p>{t}</p>
+              </div>
+            ))}
           </div>
-          <CTA>Get 10% Off with Early Booking</CTA>
+          <CTA url={settings.bookingUrl}>{settings.offerText}</CTA>
         </div>
       </div>
 
@@ -230,7 +263,7 @@ export default function SolarInstallationTraining() {
           </div>
           <Carousel images={aboutPhotos} />
         </div>
-        <CTA />
+        <CTA url={settings.bookingUrl} />
         <div><p>All of this, backed by more than a <em>decade of experience</em>, is bound to get you results!</p></div>
       </div>
 
@@ -243,7 +276,7 @@ export default function SolarInstallationTraining() {
             <CurriculumTabs items={practicalCurriculum} practical />
             <Cube images={cubePhotos} />
           </div>
-          <CTA />
+          <CTA url={settings.bookingUrl} />
         </div>
       </div>
 
@@ -267,7 +300,7 @@ export default function SolarInstallationTraining() {
             <Audience style={mint} title="Any Graduates" text="Kickstart your career in the booming solar industry with hands-on skills." />
           </div>
           <Audience style={mint} title="Faculties from Universities/Colleges/ITIs" text="Upgrade your curriculum with the latest solar technologies and trends." />
-          <CTA />
+          <CTA url={settings.bookingUrl} />
         </div>
       </div>
 
@@ -280,7 +313,7 @@ export default function SolarInstallationTraining() {
           <h2>MEET YOUR HOST</h2>
           <h2>Mr. Ajit Bahadur</h2>
           <div><p>Ajit Bahadur, the founder of “Solar Is My Passion” and he is a visionary leader dedicated to advancing solar energy. With extensive experience and a deep commitment to sustainability, he has become a prominent figure in the solar industry. Ajit’s passion for clean energy drives him to educate and inspire the next generation of solar professionals, making significant strides in promoting renewable energy solutions.</p></div>
-          <CTA />
+          <CTA url={settings.bookingUrl} />
         </div>
         <img src={upload('2025/05/kw-to-mw-solar-training-host-ajit-bahadur-654x1024-1-e1752301131980.webp')} alt="Ajit Bahadur" />
       </div>
@@ -309,12 +342,12 @@ export default function SolarInstallationTraining() {
 
       <h2>Course Fee</h2>
       <div className="split" style={{ '--n': 3 }}>
-        {plans.map(({ title, currency, amount, featured, features, id, button, color }) => (
+        {plans.map(({ title, currency, amount, featured, features, id, button, color }, n) => (
           <div key={title} className={`price-card ${featured ? 'featured' : ''}`}>
             <h3>{title}</h3>
-            <p className="amount"><sup>{currency}</sup>{amount}/-</p>
+            <p className="amount"><sup>{currency}</sup>{amounts[n]}/-</p>
             <ul>{features.map(([text, included]) => <li key={text} className={included ? 'yes' : 'no'}>{text}</li>)}</ul>
-            <CTA id={id} color={color}>{button}</CTA>
+            <CTA id={id} url={featured ? settings.bookingUrl : undefined} color={color}>{button}</CTA>
           </div>
         ))}
       </div>
@@ -330,7 +363,7 @@ export default function SolarInstallationTraining() {
           {faqs.map(([question, ...answers], i) => (
             <details key={question} name="training-faq" open={i === 0}>
               <summary>{question}</summary>
-              <div className="faq-answer">{answers.map((a) => <p key={a}>{a}</p>)}</div>
+              <div className="faq-answer">{(question === 'Fees of the training?' ? [`Practical + Online Sessions ₹${settings.price}/-`, `Online Sessions ₹${settings.onlinePrice}/-`] : answers).map((a) => <p key={a}>{a}</p>)}</div>
             </details>
           ))}
         </div>
